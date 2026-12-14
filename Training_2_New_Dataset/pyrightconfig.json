@@ -1,0 +1,8 @@
+{
+    "venvPath": "e:\\efficient-net",
+    "venv": ".venv311",
+    "pythonVersion": "3.11",
+    "pythonPlatform": "Windows",
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none"
+}

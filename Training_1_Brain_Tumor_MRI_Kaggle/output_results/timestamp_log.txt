@@ -1,0 +1,53 @@
+================================================================================
+TRAINING RUN #1 — COMPLETE EXPERIMENT LOG & TIMESTAMPS
+================================================================================
+
+Date & Timestamp          : 2026-08-04 20:35:00 IST
+Model Backbone Architecture: EfficientNetB4 (Pre-trained ImageNet)
+Dataset Creator / Source   : Masoud Nickparvar (masoudnickparvar/brain-tumor-mri-dataset on Kaggle)
+Total MRI Scans           : 7,200 images (1,800 per class: Glioma, Meningioma, No Tumor, Pituitary)
+Hardware Accelerator       : NVIDIA GeForce RTX 5070 Ti Laptop GPU (9,226 MB VRAM via WSL2 CUDA 12.9)
+
+================================================================================
+DATASET ATTRIBUTION & SPLIT (MASOUD NICKPARVAR DATASET)
+================================================================================
+Dataset Name : Brain Tumor MRI Dataset (Masoud Nickparvar)
+Kaggle ID    : masoudnickparvar/brain-tumor-mri-dataset
+Original     : Training = 5,600 images (1,400 per class), Testing = 1,600 images (400 per class)
+5-Fold Pool  : 7,200 total images combined across 5 Stratified Folds (5,760 train / 1,440 test per fold)
+
+================================================================================
+TRAINING PROTOCOL & PARAMETERS
+================================================================================
+Methodology       : 2-Phase 5-Fold Stratified Cross-Validation
+Phase 1           : 10 Epochs Max (Classifier Head, lr = 1e-3, Base Model Frozen)
+Phase 2           : 20 Epochs Max (Full Fine-Tuning, lr = 1e-5, Base Model Unfrozen)
+Callbacks         : EarlyStopping (patience=5, restore_best_weights=True), ReduceLROnPlateau (patience=3, factor=0.2)
+Batch Size        : 16
+Input Dimensions  : 380 x 380 x 3
+
+================================================================================
+FINAL 5-FOLD BENCHMARK RESULTS (Mean ± Std Dev %)
+================================================================================
+GLIOMA           : Precision: 96.97 ± 1.31%  |  Recall: 95.56 ± 2.27%  |  F1-Score: 96.24 ± 1.32%
+MENINGIOMA       : Precision: 95.05 ± 1.95%  |  Recall: 95.11 ± 1.58%  |  F1-Score: 95.06 ± 1.24%
+NOTUMOR          : Precision: 99.17 ± 0.55%  |  Recall: 98.83 ± 0.32%  |  F1-Score: 99.00 ± 0.39%
+PITUITARY        : Precision: 97.28 ± 1.06%  |  Recall: 98.89 ± 0.72%  |  F1-Score: 98.07 ± 0.71%
+MACRO AVERAGE    : Precision: 97.12 ± 0.75%  |  Recall: 97.10 ± 0.76%  |  F1-Score: 97.09 ± 0.76%
+WEIGHTED AVERAGE : Precision: 97.12 ± 0.75%  |  Recall: 97.10 ± 0.76%  |  F1-Score: 97.09 ± 0.76%
+
+FINAL FOLD 5 TEST ACCURACY: 98.00% (1,403 / 1,440 images correctly classified)
+
+================================================================================
+FILE & BELONGINGS MANIFEST FOR TRAINING RUN #1
+================================================================================
+1. README       : E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\README.md
+2. Script       : E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\script\complete_standalone_pipeline.py
+3. Trained Model: E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\model\brain_tumor_model_efficientnetb4.keras (213.1 MB)
+4. Class Mapping: E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\model\class_indices.json
+5. Plots        : E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\plots\confusion_matrix.png
+                  E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\plots\roc_curves.png
+                  E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\plots\training_validation_curves.png
+                  E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\plots\per_class_accuracy.png
+6. Reports      : E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\reports\brain_tumor_efficientnet_pipeline_report.pdf
+                  E:\efficient-net\Training_1_Brain_Tumor_MRI_Kaggle\reports\brain_tumor_dataset_distribution_and_report_updated.docx

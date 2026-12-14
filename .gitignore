@@ -1,0 +1,26 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.npy
+dicom_cache/
+test_dicom_cache/
+
+# Large model checkpoints (>100 MB GitHub limit)
+*.keras
+*.h5
+*.weights.h5
+
+# Secrets & local auth helpers
+.env
+*.json.bak
+kaggle.json
+fix_token.py
+
+# IDE, OS, and Office temp/lock files
+.vscode/
+.agents/
+.repowise/
+~$*.docx
+~$*.xlsx
+E*Training_2_New_Dataset/
